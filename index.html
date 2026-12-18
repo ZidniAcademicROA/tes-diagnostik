@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Misi Matematika Super - Tes Diagnostik Kelas 1-2</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script src="cabang.js"></script>
+<style>
+:root{--pri:#FF9F1C;--pri-d:#e08b15;--sec:#2EC4B6;--sec-d:#259f93;--dark:#011627;--txt:#2c3e50}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Nunito',sans-serif;color:var(--txt);background:#f0f8ff radial-gradient(#2EC4B6 1px,transparent 1px);background-size:30px 30px;min-height:100vh}
+header{background:#fff;color:var(--dark);display:flex;justify-content:space-between;align-items:center;padding:8px 20px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(1,22,39,.12)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:44px;width:auto}
+.biglogo{display:block;height:120px;width:auto;margin:0 auto 14px}
+@media(max-width:480px){.brand b{font-size:.9rem}.brand img{height:38px}}
+header b{font-size:1.1rem}
+.hbtns{display:flex;gap:10px;align-items:center}
+#timer{font-weight:800;font-size:1.15rem;background:#eef2f5;padding:6px 14px;border-radius:50px;visibility:hidden}
+#langBtn{font:800 .9rem Nunito;border:2px solid var(--dark);background:none;color:var(--dark);border-radius:50px;padding:6px 14px;cursor:pointer}
+main{max-width:720px;margin:20px auto;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 10px 40px rgba(1,22,39,.1)}
+@media(max-width:600px){main{margin:0;border-radius:0;min-height:calc(100vh - 56px);padding:22px 16px}}
+.screen{display:none}.screen.on{display:block}
+h1{color:var(--pri);font-weight:900;font-size:2rem;margin:0 0 6px;text-align:center}
+.sub{color:#7f8c8d;font-weight:700;text-align:center;margin:0 0 24px}
+label{display:block;font-weight:800;margin:0 0 6px;color:var(--dark)}
+.field{margin-bottom:18px}
+input,select{width:100%;padding:14px 16px;font:700 1.05rem Nunito;border:2px solid #e0e6ed;border-radius:14px;outline:none;background:#fff}
+input:focus,select:focus{border-color:var(--pri)}
+.agent{background:#f8f9fa;border:2px dashed #cbd5e0;border-radius:14px;padding:16px;margin-bottom:20px}
+.agent .t{text-align:center;font-weight:800;font-size:.85rem;color:#718096;margin-bottom:12px}
+.btn{width:100%;background:var(--pri);color:#fff;border:0;border-bottom:5px solid var(--pri-d);border-radius:50px;padding:16px;font:900 1.15rem Nunito;cursor:pointer}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:var(--sec);border-bottom-color:var(--sec-d)}
+.skip{background:none;border:0;color:#7f8c8d;font:700 .95rem Nunito;text-decoration:underline;cursor:pointer;margin-top:12px;width:100%}
+.how{background:#FFF8E1;border:2px solid #FFE082;border-radius:16px;padding:16px 20px;margin:0 0 22px;line-height:1.6;color:#5d4037;font-weight:700}
+.prog{height:14px;background:#eef2f5;border-radius:50px;overflow:hidden;margin-bottom:8px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--pri),#ffcb05);transition:width .4s}
+.qn{font-weight:900;color:#e67e22;margin-bottom:10px}
+.qt{font-size:1.4rem;font-weight:800;color:var(--dark);line-height:1.5;margin-bottom:16px}
+.qt img,.qimg{max-width:100%;max-height:230px;display:block;margin:14px auto}
+.ans{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:16px;font-weight:800;font-size:1.1rem}
+.box{min-width:110px;height:64px;border:3px solid #e0e6ed;border-radius:14px;font-size:2rem;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--dark);cursor:pointer}
+.box.act{border-color:var(--pri);background:#fff8ea}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto 6px}
+.pad button{font:900 1.7rem Nunito;padding:14px 0;border-radius:16px;border:2px solid #e0e6ed;border-bottom:5px solid #e0e6ed;background:#fff;color:var(--dark);cursor:pointer}
+.pad button:active{transform:translateY(3px);border-bottom-width:2px}
+.pad .del{background:#fdecea;border-color:#f5c6c0;color:#c0392b}
+.hint{text-align:center;color:#95a5a6;font-weight:700;font-size:.9rem;margin-bottom:16px}
+.cat{border-radius:24px;padding:28px;color:#fff;text-align:center;margin:18px 0;font-weight:900;font-size:1.8rem;background:linear-gradient(135deg,#FF9F1C,#FF5E00)}
+.cat small{display:block;font-size:.95rem;font-weight:700;opacity:.9;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats div{background:#f8f9fa;border:2px solid #eee;border-radius:16px;padding:16px;text-align:center}
+.stats b{display:block;font-size:2rem;color:var(--dark)}
+.stats span{font-size:.85rem;font-weight:800;color:#95a5a6}
+#sendMsg{text-align:center;font-weight:700;color:#7f8c8d;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="gambar/logo.png" alt="Ruangguru Olympiad Academy"><b>Misi Matematika Super 🚀</b></div>
+  <div class="hbtns"><span id="timer">60:00</span><button id="langBtn" onclick="toggleLang()">EN</button></div>
+</header>
+<main>
+  <!-- DATA DIRI -->
+  <section id="sData" class="screen on">
+    <img class="biglogo" src="gambar/logo.png" alt="Ruangguru Olympiad Academy">
+    <h1 data-i="h1">Halo, Champion!</h1>
+    <p class="sub" data-i="sub1">Lengkapi data sebelum mulai</p>
+    <div class="field"><label data-i="lName">Nama Lengkap</label><input id="iName" autocomplete="off"></div>
+    <div class="field"><label data-i="lClass">Kelas</label>
+      <select id="iClass"><option value="" data-i="pick">Pilih kelas</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option></select></div>
+    <div class="field"><label data-i="lEmail">Email Siswa/Ortu</label><input id="iEmail" type="email" placeholder="nama@email.com" autocomplete="off"></div>
+    <div class="agent">
+      <div class="t" data-i="lAgentT">Diisi oleh Petugas Lapangan</div>
+      <div class="field"><label data-i="lAgent">Nama Agent/Sales</label><input id="iAgent" autocomplete="off"></div>
+      <div class="field" style="margin:0"><label data-i="lBranch">Pilih Cabang</label><input id="iBranch" list="bl" autocomplete="off"><datalist id="bl"></datalist></div>
+    </div>
+    <button class="btn" onclick="saveData()" data-i="next">Lanjut</button>
+  </section>
+
+  <!-- MULAI -->
+  <section id="sStart" class="screen">
+    <h1 data-i="h2">Misi Matematika Super</h1>
+    <p class="sub" data-i="sub2">Tes Diagnostik Matematika</p>
+    <div class="how">
+      <div data-i="how1">Ada 20 soal dan waktunya 60 menit.</div>
+      <div data-i="how2">Tulis jawabanmu berupa angka saja, tanpa satuan.</div>
+      <div data-i="how3">Boleh pakai kertas coretan. Menggambar juga boleh!</div>
+    </div>
+    <button class="btn" onclick="startTest()" data-i="go">MULAI SEKARANG 🚀</button>
+  </section>
+
+  <!-- SOAL -->
+  <section id="sQ" class="screen">
+    <div class="prog"><div id="bar"></div></div>
+    <div class="qn" id="qn"></div>
+    <div class="qt" id="qt"></div>
+    <div class="ans" id="ans"></div>
+    <div class="hint" data-i="hint">Jawab dengan angka saja</div>
+    <div class="pad" id="pad"></div>
+    <button class="btn sec" id="nextBtn" onclick="nextQ()" style="margin-top:14px" data-i="next">Lanjut</button>
+    <button class="skip" onclick="nextQ(true)" data-i="skip">Lewati soal ini</button>
+  </section>
+
+  <!-- HASIL -->
+  <section id="sRes" class="screen">
+    <h1 data-i="done">Misi Selesai! 🎉</h1>
+    <p class="sub" data-i="doneSub">Terima kasih sudah berjuang sampai akhir!</p>
+    <div class="cat"><small data-i="catL">Hasil</small><span id="catT"></span></div>
+    <div class="stats"><div><b id="rScore">0</b><span data-i="sc">TOTAL BENAR (DARI 20)</span></div><div><b id="rTime">00:00</b><span data-i="tm">WAKTU</span></div></div>
+    <div id="sendMsg"></div>
+  </section>
+</main>
+
+<script>
+// ====== PENGATURAN ======
+const SCRIPT_URL='PASTE_URL_APPS_SCRIPT_DI_SINI';
+const TOTAL_SECONDS=3600;
+
+// ====== SOAL: t=[ID,EN], a=kunci (array, 1 per kolom jawaban), img=file gambar ======
+const Q=[
+{t:["Pada bilangan 94, angka 9 memiliki nilai...","In the number 94, the digit 9 has a value of..."],a:[90]},
+{t:["Isilah kotak yang kosong untuk melengkapi pola bilangan berikut ini.<br><b>41, 38, 35, ___, 29</b>","Fill in the empty box to complete the number pattern.<br><b>41, 38, 35, ___, 29</b>"],a:[32]},
+{t:["Bilangan manakah yang merupakan bilangan terbesar kedua dari bilangan berikut?<br><b>67, 81, 49, 90, 76</b>","Which number is the second largest of the following numbers?<br><b>67, 81, 49, 90, 76</b>"],a:[81]},
+{t:["Bilangan 56 bisa dibentuk dari 5 puluhan dan 6 satuan. Lengkapi bentuk lainnya.","The number 56 can be formed from 5 tens and 6 ones. Complete the other forms."],a:[16,26],lab:[["4 puluhan dan","satuan"],["3 puluhan dan","satuan"]],labEn:[["4 tens and","ones"],["3 tens and","ones"]]},
+{t:["Perhatikan garis bilangan di bawah ini. Kira-kira titik C mewakili bilangan berapa?","Look at the number line below. Approximately, what number does point C represent?"],img:"5",a:[75]},
+{t:["Di sebuah taman, ada 25 anak sedang bermain. Kemudian, datang lagi 8 anak. Berapa banyak anak di taman sekarang? (Coba gambarkan dengan Bar Model dulu.)","In a park, there are 25 children playing. Then, 8 more children arrive. How many children are in the park now? (Try a Bar Model first.)"],a:[33]},
+{t:["Lengkapi kalimat matematika di bawah ini.<br><b>32 − ___ = 15</b>","Complete the mathematical sentence below.<br><b>32 − ___ = 15</b>"],a:[17]},
+{t:["Kakak memanggang 24 kue coklat. Sebanyak 9 kue diberikan kepada tetangga. Berapa sisa kue Kakak?","My older sister bakes 24 chocolate cookies. She gives 9 cookies to the neighbors. How many cookies does she have left?"],a:[15]},
+{t:["Di dahan pohon ada 15 burung. Sebanyak 6 burung terbang pergi. Tak lama kemudian, 4 burung datang lagi. Berapa banyak burung di dahan pohon sekarang?","There are 15 birds on a tree branch. 6 of them fly away. Shortly after, 4 more birds arrive. How many birds are on the branch now?"],a:[13]},
+{t:["Ibu membeli 3 kantong permen. Setiap kantong berisi 5 permen. Berapa jumlah semua permen yang dibeli Ibu?","Mother buys 3 bags of candies. Each bag contains 5 candies. What is the total number of candies Mother bought?"],a:[15]},
+{t:["Perhatikan pola berikut.<br><b>▲, ●, ●, ■, ▲, ●, ●, ___</b><br>Jika pola ini dilanjutkan, pada urutan ke berapakah gambar ● akan muncul untuk ke-5 kalinya?","Look at this pattern.<br><b>▲, ●, ●, ■, ▲, ●, ●, ___</b><br>If this pattern continues, at what position will the ● picture appear for the 5th time?"],a:[10]},
+{t:["Ada 4 anak: Ali, Bita, Cici, dan Dodi, yang mengikuti lomba lari. Anak tercepat menjadi Juara 1, berikutnya Juara 2, dan seterusnya sampai Juara 4.<br>• Ali berlari lebih cepat dari Cici.<br>• Dodi berlari paling lambat.<br>• Bita berlari lebih cepat dari Ali.<br>Cici menjadi juara ke berapa?","There are 4 children in a race: Ali, Bita, Cici, and Dodi. The fastest is 1st place, the next is 2nd, and so on up to 4th.<br>• Ali runs faster than Cici.<br>• Dodi is the slowest.<br>• Bita runs faster than Ali.<br>What place did Cici finish in?"],a:[3]},
+{t:["Perhatikan pola angka berikut. Angka berapakah selanjutnya?<br><b>2, 3, 5, 8, 12, ___</b>","Look at the following number pattern. What is the next number?<br><b>2, 3, 5, 8, 12, ___</b>"],a:[17]},
+{t:["Rina punya 1 rok berwarna merah dan 1 rok biru. Dia juga punya 3 baju: kuning, putih, dan hijau. Ada berapa pasang rok dan baju berbeda yang bisa dipakai Rina?","Rina has 1 red skirt and 1 blue skirt. She also has 3 shirts: yellow, white, and green. How many different skirt and shirt pairs can Rina wear?"],a:[6]},
+{t:["Jika A + A = 12 dan B + A = 10, maka B adalah...","If A + A = 12 and B + A = 10, then B is..."],a:[4]},
+{t:["Hitunglah ada berapa banyak persegi pada gambar di bawah ini.","Count how many squares there are in the image below."],img:"16",a:[7]},
+{t:["Sebuah kubus besar dicat biru di semua sisinya. Lalu, kubus itu dipotong menjadi 8 kubus kecil yang sama besar. Berapa banyak kubus kecil yang <b>sama sekali tidak</b> kena cat biru?","A large cube is painted blue on all its sides. Then, the cube is cut into 8 smaller, equal-sized cubes. How many of the small cubes have <b>no</b> blue paint on them at all?"],a:[0]},
+{t:["Perhatikan gambar di bawah ini. Berapa satuan panjang pensil dan buku jika digabungkan?","Look at the picture below. What is the combined length of the pencil and the book in units?"],img:"18",a:[13]},
+{t:["Jam berikut ini menunjukkan waktu Ali selesai makan siang. Jika Ali mulai makan siang pada pukul 1:00, berapa menit lama Ali makan siang?","The clock below shows the time Ali finished lunch. If Ali started lunch at 1:00, how many minutes did Ali take to eat?"],img:"19",a:[30]},
+{t:["Perhatikan gambar di bawah ini. Jika gambar ini dilengkapi agar menjadi simetris, berapa banyak sisi yang akan dimiliki oleh bentuk utuh tersebut?","Look at the picture below. If this picture is completed to become symmetrical, how many sides will the whole shape have?"],img:"20",a:[8]}
+];
+
+// ====== TEKS ANTARMUKA ======
+const I={
+ id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Petugas Lapangan",lAgent:"Nama Agent/Sales",lBranch:"Pilih Cabang",next:"Lanjut",h2:"Misi Matematika Super",sub2:"Tes Diagnostik Matematika",how1:"Ada 20 soal dan waktunya 60 menit.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
+ en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by field staff",lAgent:"Agent/Sales Name",lBranch:"Select Branch",next:"Next",h2:"Super Math Mission",sub2:"Math Diagnostic Test",how1:"There are 20 questions and 60 minutes.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
+};
+let L='id',D={},cur=0,act=0,ans=[],left=TOTAL_SECONDS,tick=null,finished=false;
+const $=id=>document.getElementById(id);
+const tr=k=>I[L][k];
+
+function applyLang(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=I[L][e.dataset.i];if(v)e.textContent=v});
+  $('langBtn').textContent=L==='id'?'EN':'ID';
+  if($('sQ').classList.contains('on'))renderQ();
+  if($('sRes').classList.contains('on'))$('catT').textContent=tr('cats')[D.cat];
+}
+function toggleLang(){L=L==='id'?'en':'id';applyLang()}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+
+// cabang
+if(typeof BRANCHES!=='undefined'){BRANCHES.forEach(b=>{const o=document.createElement('option');o.value=b;$('bl').appendChild(o)})}
+
+function saveData(){
+  const v={name:$('iName').value.trim(),cls:$('iClass').value,email:$('iEmail').value.trim(),agent:$('iAgent').value.trim(),branch:$('iBranch').value.trim()};
+  const okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email);
+  const okBranch=v.branch&&(typeof BRANCHES==='undefined'||BRANCHES.length<6||BRANCHES.includes(v.branch));
+  if(!v.name||!v.cls||!okMail||!v.agent||!okBranch){alert(tr('err'));return}
+  D=v;show('sStart');
+}
+
+function startTest(){
+  ans=Q.map(q=>q.a.map(()=>''));cur=0;act=0;
+  $('timer').style.visibility='visible';
+  tick=setInterval(()=>{left--;$('timer').textContent=fmt(Math.max(left,0));if(left<=0)finish()},1000);
+  show('sQ');renderQ();
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+function renderQ(){
+  const q=Q[cur];
+  $('bar').style.width=(cur/Q.length*100)+'%';
+  $('qn').textContent=tr('soal')+' '+(cur+1)+'/'+Q.length;
+  $('qt').innerHTML=q.t[L==='id'?0:1]+(q.img?`<img class="qimg" src="gambar/${q.img}.png" alt="">`:'');
+  const a=$('ans');a.innerHTML='';
+  q.a.forEach((_,i)=>{
+    if(q.lab){const s=document.createElement('span');s.textContent=(L==='id'?q.lab:q.labEn)[i][0];a.appendChild(s)}
+    const b=document.createElement('div');b.className='box'+(i===act?' act':'');b.textContent=ans[cur][i];b.onclick=()=>{act=i;renderQ()};a.appendChild(b);
+    if(q.lab){const s=document.createElement('span');s.textContent=(L==='id'?q.lab:q.labEn)[i][1];a.appendChild(s);if(i<q.a.length-1)a.appendChild(document.createElement('br'))}
+  });
+  const p=$('pad');p.innerHTML='';
+  [1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].forEach(k=>{
+    const b=document.createElement('button');b.textContent=k;
+    if(k==='⌫')b.className='del';
+    if(k==='✓')b.style.visibility='hidden';
+    b.onclick=()=>press(k);p.appendChild(b);
+  });
+  $('nextBtn').disabled=ans[cur].some(x=>x==='');
+  $('nextBtn').textContent=cur===Q.length-1?(L==='id'?'Selesai':'Finish'):tr('next');
+}
+function press(k){
+  let v=ans[cur][act];
+  if(k==='⌫')v=v.slice(0,-1);
+  else if(v.length<3)v=(v==='0')?String(k):v+k;
+  ans[cur][act]=v;renderQ();
+}
+document.addEventListener('keydown',e=>{
+  if(!$('sQ').classList.contains('on'))return;
+  if(/^[0-9]$/.test(e.key))press(+e.key);
+  else if(e.key==='Backspace')press('⌫');
+  else if(e.key==='Enter'&&!$('nextBtn').disabled)nextQ();
+});
+function nextQ(skip){
+  if(!skip&&ans[cur].some(x=>x===''))return;
+  if(cur>=Q.length-1){finish();return}
+  cur++;act=0;renderQ();
+}
+
+function finish(){
+  if(finished)return;finished=true;
+  clearInterval(tick);
+  const ok=Q.map((q,i)=>q.a.every((x,j)=>ans[i][j]!==''&&+ans[i][j]===x)?1:0);
+  const score=ok.reduce((a,b)=>a+b,0);
+  const cat=score>=16?0:score>=10?1:2;
+  const used=fmt(TOTAL_SECONDS-Math.max(left,0));
+  D.cat=cat;
+  $('timer').style.visibility='hidden';
+  $('rScore').textContent=score;$('rTime').textContent=used;
+  show('sRes');applyLang();
+  const payload={nama_siswa:D.name,kelas:D.cls,email:D.email,nama_agent:D.agent,cabang:D.branch,skor_total:score,kategori:I.id.cats[cat],waktu:used};
+  Q.forEach((q,i)=>{payload['j'+(i+1)]=ans[i].join('|')});
+  payload.soal_salah=ok.map((v,i)=>v?null:i+1).filter(Boolean).join(',');
+  send(payload);
+}
+function send(p){
+  const m=$('sendMsg');
+  if(SCRIPT_URL.includes('PASTE_URL')){m.textContent=tr('nourl');console.log(p);return}
+  m.textContent=tr('sending');
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)})
+    .then(()=>{m.textContent=tr('sent')}).catch(()=>{m.textContent=tr('fail')});
+}
+applyLang();
+</script>
+</body>
+</html>
