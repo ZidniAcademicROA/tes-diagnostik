@@ -55,6 +55,7 @@ input:focus,select:focus{border-color:var(--pri)}
 .stats b{display:block;font-size:2rem;color:var(--dark)}
 .stats span{font-size:.85rem;font-weight:800;color:#95a5a6}
 #sendMsg{text-align:center;font-weight:700;color:#7f8c8d;margin-top:16px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:.9rem;margin-bottom:18px;text-align:left}.consent input{width:auto;margin-top:5px}
 </style>
 </head>
 <body>
@@ -63,21 +64,32 @@ input:focus,select:focus{border-color:var(--pri)}
   <div class="hbtns"><span id="timer">60:00</span><button id="langBtn" onclick="toggleLang()">EN</button></div>
 </header>
 <main>
-  <!-- DATA DIRI -->
-  <section id="sData" class="screen on">
+  <!-- DATA AGENT -->
+  <section id="sAgent" class="screen on">
     <img class="biglogo" src="gambar/logo.png" alt="Ruangguru Olympiad Academy">
     <h1 data-i="h1">Halo, Champion!</h1>
+    <p class="sub" data-i="subA">Diisi oleh petugas sebelum tes dimulai</p>
+    <div class="agent">
+      <div class="t" data-i="lAgentT">Diisi oleh Petugas Lapangan</div>
+      <div class="field"><label data-i="lBranch">Pilih Cabang</label><input id="iBranch" list="bl" autocomplete="off"><datalist id="bl"></datalist></div>
+      <div class="field"><label data-i="lAgent">Nama Agent/Sales</label><input id="iAgent" autocomplete="off"></div>
+      <div class="field"><label data-i="lAgentEmail">Email Agent</label><input id="iAgentEmail" type="email" autocomplete="off"></div>
+      <div class="field" style="margin:0"><label data-i="lAgentWA">Nomor WA Agent</label><input id="iAgentWA" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off"></div>
+    </div>
+    <button class="btn" onclick="saveAgent()" data-i="next">Lanjut</button>
+  </section>
+
+  <!-- DATA SISWA -->
+  <section id="sSiswa" class="screen">
+    <h1 data-i="h1b">Data Siswa</h1>
     <p class="sub" data-i="sub1">Lengkapi data sebelum mulai</p>
     <div class="field"><label data-i="lName">Nama Lengkap</label><input id="iName" autocomplete="off"></div>
     <div class="field"><label data-i="lClass">Kelas</label>
-      <select id="iClass"><option value="" data-i="pick">Pilih kelas</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option></select></div>
-    <div class="field"><label data-i="lEmail">Email Siswa/Ortu</label><input id="iEmail" type="email" placeholder="nama@email.com" autocomplete="off"></div>
-    <div class="agent">
-      <div class="t" data-i="lAgentT">Diisi oleh Petugas Lapangan</div>
-      <div class="field"><label data-i="lAgent">Nama Agent/Sales</label><input id="iAgent" autocomplete="off"></div>
-      <div class="field" style="margin:0"><label data-i="lBranch">Pilih Cabang</label><input id="iBranch" list="bl" autocomplete="off"><datalist id="bl"></datalist></div>
-    </div>
-    <button class="btn" onclick="saveData()" data-i="next">Lanjut</button>
+      <select id="iClass"><option value="" data-i="pick">Pilih kelas</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option><option value="10">Kelas 10</option><option value="11">Kelas 11</option><option value="12">Kelas 12</option></select></div>
+    <div class="field"><label data-i="lParentEmail">Email Orang Tua</label><input id="iEmail" type="email" placeholder="nama@email.com" autocomplete="off"></div>
+    <div class="field"><label data-i="lParentPhone">Nomor HP Orang Tua</label><input id="iHp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off"></div>
+    <label class="consent"><input type="checkbox" id="iConsent"><span data-i="consent">Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.</span></label>
+    <button class="btn" onclick="saveSiswa()" data-i="next">Lanjut</button>
   </section>
 
   <!-- MULAI -->
@@ -120,7 +132,7 @@ const SCRIPT_URL='PASTE_URL_APPS_SCRIPT_DI_SINI';
 const TOTAL_SECONDS=3600;
 
 // ====== SOAL: t=[ID,EN], a=kunci (array, 1 per kolom jawaban), img=file gambar ======
-const Q=[
+let Q=[
 {t:["Pada bilangan 94, angka 9 memiliki nilai...","In the number 94, the digit 9 has a value of..."],a:[90]},
 {t:["Isilah kotak yang kosong untuk melengkapi pola bilangan berikut ini.<br><b>41, 38, 35, ___, 29</b>","Fill in the empty box to complete the number pattern.<br><b>41, 38, 35, ___, 29</b>"],a:[32]},
 {t:["Bilangan manakah yang merupakan bilangan terbesar kedua dari bilangan berikut?<br><b>67, 81, 49, 90, 76</b>","Which number is the second largest of the following numbers?<br><b>67, 81, 49, 90, 76</b>"],a:[81]},
@@ -143,12 +155,15 @@ const Q=[
 {t:["Perhatikan gambar di bawah ini. Jika gambar ini dilengkapi agar menjadi simetris, berapa banyak sisi yang akan dimiliki oleh bentuk utuh tersebut?","Look at the picture below. If this picture is completed to become symmetrical, how many sides will the whole shape have?"],img:"20",a:[8]}
 ];
 
+const bandOf=c=>c<=2?"1-2":c<=4?"3-4":c<=6?"5-6":c<=9?"7-9":"10-12";
+const SETS={"1-2":{q:Q,cut:[16,10],time:3600}};
+let SET=SETS["1-2"];
 // ====== TEKS ANTARMUKA ======
 const I={
- id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Petugas Lapangan",lAgent:"Nama Agent/Sales",lBranch:"Pilih Cabang",next:"Lanjut",h2:"Misi Matematika Super",sub2:"Tes Diagnostik Matematika",how1:"Ada 20 soal dan waktunya 60 menit.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
- en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by field staff",lAgent:"Agent/Sales Name",lBranch:"Select Branch",next:"Next",h2:"Super Math Mission",sub2:"Math Diagnostic Test",how1:"There are 20 questions and 60 minutes.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
+ id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Petugas Lapangan",lAgent:"Nama Agent/Sales",lBranch:"Pilih Cabang",lAgentEmail:"Email Agent",lAgentWA:"Nomor WA Agent",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh petugas sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data petugas dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Misi Matematika Super",sub2:"Tes Diagnostik Matematika",how1:"Ada 20 soal dan waktunya 60 menit.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
+ en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by field staff",lAgent:"Agent/Sales Name",lBranch:"Select Branch",lAgentEmail:"Agent Email",lAgentWA:"Agent WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by staff before the test starts",h1b:"Student Details",errA:"Please complete the staff details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Super Math Mission",sub2:"Math Diagnostic Test",how1:"There are 20 questions and 60 minutes.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
 };
-let L='id',D={},cur=0,act=0,ans=[],left=TOTAL_SECONDS,tick=null,finished=false;
+let L='id',D={},cur=0,act=0,ans=[],left=3600,tick=null,finished=false;
 const $=id=>document.getElementById(id);
 const tr=k=>I[L][k];
 
@@ -165,16 +180,27 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.re
 // cabang
 if(typeof BRANCHES!=='undefined'){BRANCHES.forEach(b=>{const o=document.createElement('option');o.value=b;$('bl').appendChild(o)})}
 
-function saveData(){
-  const v={name:$('iName').value.trim(),cls:$('iClass').value,email:$('iEmail').value.trim(),agent:$('iAgent').value.trim(),branch:$('iBranch').value.trim()};
-  const okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email);
+const waNorm=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
+function saveAgent(){
+  const v={branch:$('iBranch').value.trim(),agent:$('iAgent').value.trim(),agentEmail:$('iAgentEmail').value.trim(),agentWA:waNorm($('iAgentWA').value)};
+  const okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.agentEmail);
   const okBranch=v.branch&&(typeof BRANCHES==='undefined'||BRANCHES.length<6||BRANCHES.includes(v.branch));
-  if(!v.name||!v.cls||!okMail||!v.agent||!okBranch){alert(tr('err'));return}
-  D=v;show('sStart');
+  const okWA=/^62\d{8,13}$/.test(v.agentWA);
+  if(!v.agent||!okMail||!okBranch||!okWA){alert(tr('errA'));return}
+  Object.assign(D,v);show('sSiswa');
+}
+function saveSiswa(){
+  const v={name:$('iName').value.trim(),cls:$('iClass').value,email:$('iEmail').value.trim(),hp:waNorm($('iHp').value)};
+  const okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email);
+  if(!v.name||!v.cls||!okMail||!/^62\d{8,13}$/.test(v.hp)||!$('iConsent').checked){alert(tr('errS'));return}
+  const band=bandOf(+v.cls);
+  if(!SETS[band]){alert(tr('setNA'));return}
+  Object.assign(D,v,{band});SET=SETS[band];Q=SET.q;
+  show('sStart');
 }
 
 function startTest(){
-  ans=Q.map(q=>q.a.map(()=>''));cur=0;act=0;
+  ans=Q.map(q=>q.a.map(()=>''));cur=0;act=0;left=SET.time;finished=false;
   $('timer').style.visibility='visible';
   tick=setInterval(()=>{left--;$('timer').textContent=fmt(Math.max(left,0));if(left<=0)finish()},1000);
   show('sQ');renderQ();
@@ -225,13 +251,13 @@ function finish(){
   clearInterval(tick);
   const ok=Q.map((q,i)=>q.a.every((x,j)=>ans[i][j]!==''&&+ans[i][j]===x)?1:0);
   const score=ok.reduce((a,b)=>a+b,0);
-  const cat=score>=16?0:score>=10?1:2;
-  const used=fmt(TOTAL_SECONDS-Math.max(left,0));
+  const cat=score>=SET.cut[0]?0:score>=SET.cut[1]?1:2;
+  const used=fmt(SET.time-Math.max(left,0));
   D.cat=cat;
   $('timer').style.visibility='hidden';
   $('rScore').textContent=score;$('rTime').textContent=used;
   show('sRes');applyLang();
-  const payload={nama_siswa:D.name,kelas:D.cls,email:D.email,nama_agent:D.agent,cabang:D.branch,skor_total:score,kategori:I.id.cats[cat],waktu:used};
+  const payload={nama_siswa:D.name,kelas:D.cls,email:D.email,nama_agent:D.agent,cabang:D.branch,skor_total:score,total:Q.length,set:D.band,email_agent:D.agentEmail,wa_agent:D.agentWA,hp_ortu:D.hp,kategori:I.id.cats[cat],waktu:used};
   Q.forEach((q,i)=>{payload['j'+(i+1)]=ans[i].join('|')});
   payload.soal_salah=ok.map((v,i)=>v?null:i+1).filter(Boolean).join(',');
   send(payload);
