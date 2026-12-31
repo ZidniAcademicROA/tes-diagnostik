@@ -20,6 +20,7 @@ header b{font-size:1.1rem}
 #langBtn{font:800 .9rem Nunito;border:2px solid var(--dark);background:none;color:var(--dark);border-radius:50px;padding:6px 14px;cursor:pointer}
 main{max-width:720px;margin:20px auto;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 10px 40px rgba(1,22,39,.1)}
 @media(max-width:600px){main{margin:0;border-radius:0;min-height:calc(100vh - 56px);padding:22px 16px}}
+.cbc{display:none}body.isCbc .cbc{display:block}
 .screen{display:none}.screen.on{display:block}
 h1{color:var(--pri);font-weight:900;font-size:2rem;margin:0 0 6px;text-align:center}
 .sub{color:#7f8c8d;font-weight:700;text-align:center;margin:0 0 24px}
@@ -79,15 +80,26 @@ input:focus,select:focus{border-color:var(--pri)}
     <button class="btn" onclick="saveAgent()" data-i="next">Lanjut</button>
   </section>
 
+  <!-- CBC: MEMUAT DATA KUNJUNGAN -->
+  <section id="sLoad" class="screen">
+    <img class="biglogo" src="gambar/logo.png" alt="Ruangguru Olympiad Academy">
+    <h1 data-i="h1">Halo, Champion!</h1>
+    <p class="sub" id="loadMsg"></p>
+    <button class="btn" id="loadBtn" onclick="loadVisit()" data-i="retry" style="display:none">Coba lagi</button>
+  </section>
+
   <!-- DATA SISWA -->
   <section id="sSiswa" class="screen">
     <h1 data-i="h1b">Data Siswa</h1>
     <p class="sub" data-i="sub1">Lengkapi data sebelum mulai</p>
+    <div class="agent cbc"><div class="t" style="margin:0" id="visitInfo"></div></div>
     <div class="field"><label data-i="lName">Nama Lengkap</label><input id="iName" autocomplete="off"></div>
     <div class="field"><label data-i="lClass">Kelas</label>
       <select id="iClass"><option value="" data-i="pick">Pilih kelas</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option><option value="10">Kelas 10</option><option value="11">Kelas 11</option><option value="12">Kelas 12</option></select></div>
-    <div class="field"><label data-i="lParentEmail">Email Orang Tua</label><input id="iEmail" type="email" placeholder="nama@email.com" autocomplete="off"></div>
+    <div class="field"><label id="lbEmail" data-i="lParentEmail">Email Orang Tua</label><input id="iEmail" type="email" placeholder="nama@email.com" autocomplete="off"></div>
     <div class="field"><label data-i="lParentPhone">Nomor HP Orang Tua</label><input id="iHp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off"></div>
+    <div class="field cbc"><label data-i="lStudentPhone">Nomor HP Siswa</label><input id="iHpSiswa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off"></div>
+    <p class="hint cbc" data-i="phoneHint">Isi minimal salah satu nomor HP.</p>
     <label class="consent"><input type="checkbox" id="iConsent"><span data-i="consent">Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.</span></label>
     <button class="btn" onclick="saveSiswa()" data-i="next">Lanjut</button>
   </section>
@@ -123,6 +135,7 @@ input:focus,select:focus{border-color:var(--pri)}
     <div class="cat"><small data-i="catL">Hasil</small><span id="catT"></span></div>
     <div class="stats"><div><b id="rScore">0</b><span data-i="sc">TOTAL BENAR (DARI 20)</span></div><div><b id="rTime">00:00</b><span data-i="tm">WAKTU</span></div></div>
     <div id="sendMsg"></div>
+    <button class="btn sec" id="resendBtn" onclick="send(lastPayload)" data-i="resend" style="display:none;margin-top:14px">Kirim ulang</button>
   </section>
 </main>
 
@@ -131,7 +144,7 @@ input:focus,select:focus{border-color:var(--pri)}
 <script src="soal_7-9.js"></script>
 <script>
 // ====== PENGATURAN ======
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxF26h4gOqLcedpJ_EtsvqePiKTEkOPwv4QvilEgbjRmxU2wCv51DsDVh5ncs-vUMKQeQ/exec';
+const SCRIPT_URL='PASTE_URL_APPS_SCRIPT_DI_SINI';
 const TOTAL_SECONDS=3600;
 
 // ====== SOAL: t=[ID,EN], a=kunci (array, 1 per kolom jawaban), img=file gambar ======
@@ -165,19 +178,48 @@ const catName=(l,c)=>(SET.cats?SET.cats[l]:I[l].cats)[c];
 let SET=SETS["1-2"];
 // ====== TEKS ANTARMUKA ======
 const I={
- id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Student Advisor",lAgent:"Nama Student Advisor",lBranch:"Pilih Cabang",lAgentEmail:"Email Student Advisor",lAgentWA:"Nomor WA Student Advisor",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh Student Advisor sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data Student Advisor dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Diagnostic Test Olimpiade",sub2:"Tes Diagnostik Matematika",how1:"Kerjakan semua soal sebelum waktu habis.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
- en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by the Student Advisor",lAgent:"Student Advisor Name",lBranch:"Select Branch",lAgentEmail:"Student Advisor Email",lAgentWA:"Student Advisor WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by the Student Advisor before the test starts",h1b:"Student Details",errA:"Please complete the Student Advisor details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Olympiad Diagnostic Test",sub2:"Math Diagnostic Test",how1:"Answer all questions before the time runs out.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
+ id:{retry:"Coba lagi",resend:"Kirim ulang",loading:"Memuat data kunjungan...",loadFail:"Gagal memuat data. Cek koneksi internet lalu coba lagi.",badLink:"Link tidak dikenal. Minta link yang benar ke Student Advisor.",lStudentPhone:"Nomor HP Siswa",lAnyEmail:"Email (siswa atau orang tua)",phoneHint:"Isi minimal salah satu nomor HP.",h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Student Advisor",lAgent:"Nama Student Advisor",lBranch:"Pilih Cabang",lAgentEmail:"Email Student Advisor",lAgentWA:"Nomor WA Student Advisor",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh Student Advisor sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data Student Advisor dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Diagnostic Test Olimpiade",sub2:"Tes Diagnostik Matematika",how1:"Kerjakan semua soal sebelum waktu habis.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Hasil belum tersimpan. Jangan tutup halaman ini, cek koneksi, lalu tekan Kirim ulang.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
+ en:{retry:"Try again",resend:"Send again",loading:"Loading visit details...",loadFail:"Could not load the details. Check your internet connection and try again.",badLink:"This link is not recognised. Ask the Student Advisor for the correct link.",lStudentPhone:"Student Phone Number",lAnyEmail:"Email (student or parent)",phoneHint:"Fill in at least one phone number.",h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by the Student Advisor",lAgent:"Student Advisor Name",lBranch:"Select Branch",lAgentEmail:"Student Advisor Email",lAgentWA:"Student Advisor WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by the Student Advisor before the test starts",h1b:"Student Details",errA:"Please complete the Student Advisor details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Olympiad Diagnostic Test",sub2:"Math Diagnostic Test",how1:"Answer all questions before the time runs out.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Results are not saved yet. Keep this page open, check the connection, then press Send again.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
 };
 let L='id',D={},cur=0,act=0,ans=[],left=3600,tick=null,finished=false;
 const $=id=>document.getElementById(id);
 const tr=k=>I[L][k];
 
+// ====== MODE CBC: aktif kalau link berisi ?k=token (dibuat dari bm.html) ======
+const TOKEN=new URLSearchParams(location.search).get('k')||'';
+let loadState='loading',lastPayload=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Kirim ke Apps Script, ulangi otomatis kalau jaringan atau server sedang padat
+async function api(p,delays){
+  for(let i=0;;i++){
+    try{
+      const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
+      const j=await r.json();
+      if(j.ok||j.tetap)return j;
+      throw new Error(j.error);
+    }catch(e){if(i>=delays.length)throw e;await wait(delays[i]*(1+Math.random()))}
+  }
+}
+function showLoad(s){loadState=s;$('loadMsg').textContent=tr(s);$('loadBtn').style.display=s==='loadFail'?'':'none'}
+async function loadVisit(){
+  if(SCRIPT_URL.includes('PASTE_URL')){$('loadMsg').textContent=tr('nourl');return}
+  showLoad('loading');
+  try{
+    const r=await api({aksi:'info',token:TOKEN},[1000,3000,6000]);
+    if(!r.ok){showLoad('badLink');return}
+    Object.assign(D,{school:r.sekolah,branch:r.cabang,agent:r.agent});
+    $('visitInfo').textContent=r.sekolah+' · Student Advisor: '+r.agent;
+    show('sSiswa');
+  }catch(e){showLoad('loadFail')}
+}
+
 function applyLang(){
   document.documentElement.lang=L;
   document.querySelectorAll('[data-i]').forEach(e=>{const v=I[L][e.dataset.i];if(v)e.textContent=v});
   $('langBtn').textContent=L==='id'?'EN':'ID';
+  if($('sLoad').classList.contains('on')&&!SCRIPT_URL.includes('PASTE_URL'))showLoad(loadState);
   if($('sQ').classList.contains('on'))renderQ();
-  if($('sRes').classList.contains('on'))$('catT').textContent=catName(L,D.cat);
+  if($('sRes').classList.contains('on')){$('catT').textContent=catName(L,D.cat);$('rScore').nextElementSibling.textContent=tr('sc').replace('20',Q.length)}
 }
 function toggleLang(){L=L==='id'?'en':'id';applyLang()}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
@@ -195,9 +237,11 @@ function saveAgent(){
   Object.assign(D,v);show('sSiswa');
 }
 function saveSiswa(){
-  const v={name:$('iName').value.trim(),cls:$('iClass').value,email:$('iEmail').value.trim(),hp:waNorm($('iHp').value)};
+  const v={name:$('iName').value.trim(),cls:$('iClass').value,email:$('iEmail').value.trim(),hp:waNorm($('iHp').value),hpSiswa:TOKEN?waNorm($('iHpSiswa').value):''};
   const okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email);
-  if(!v.name||!v.cls||!okMail||!/^62\d{8,13}$/.test(v.hp)||!$('iConsent').checked){alert(tr('errS'));return}
+  const hpOk=x=>/^62\d{8,13}$/.test(x);
+  const okHp=TOKEN?(v.hp||v.hpSiswa)&&[v.hp,v.hpSiswa].every(x=>!x||hpOk(x)):hpOk(v.hp);
+  if(!v.name||!v.cls||!okMail||!okHp||!$('iConsent').checked){alert(tr('errS'));return}
   const band=bandOf(+v.cls);
   if(!SETS[band]){alert(tr('setNA'));return}
   Object.assign(D,v,{band});SET=SETS[band];Q=SET.q;
@@ -266,17 +310,22 @@ function finish(){
   Q.forEach((q,i)=>{payload['j'+(i+1)]=ans[i].join('|')});
   payload.soal_salah=ok.map((v,i)=>v?null:i+1).filter(Boolean).join(',');
   payload.tier=cat+1;
+  payload.id_kirim=Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+  if(TOKEN){payload.token=TOKEN;payload.hp_siswa=D.hpSiswa}
   (SET.parts||[]).forEach((pt,i)=>{const r=ok.slice(pt[1]-1,pt[2]);payload['b'+(i+1)+'_nama']=pt[0];payload['b'+(i+1)+'_benar']=r.reduce((a,b)=>a+b,0);payload['b'+(i+1)+'_total']=r.length});
   send(payload);
 }
-function send(p){
+async function send(p){
+  lastPayload=p;
   const m=$('sendMsg');
   if(SCRIPT_URL.includes('PASTE_URL')){m.textContent=tr('nourl');console.log(p);return}
-  m.textContent=tr('sending');
-  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)})
-    .then(()=>{m.textContent=tr('sent')}).catch(()=>{m.textContent=tr('fail')});
+  $('resendBtn').style.display='none';m.textContent=tr('sending');
+  try{await api(p,[2000,5000,10000,20000]);m.textContent=tr('sent')}
+  catch(e){m.textContent=tr('fail');$('resendBtn').style.display=''}
 }
+if(TOKEN){document.body.classList.add('isCbc');$('lbEmail').dataset.i='lAnyEmail';show('sLoad');}
 applyLang();
+if(TOKEN)loadVisit();
 </script>
 </body>
 </html>
