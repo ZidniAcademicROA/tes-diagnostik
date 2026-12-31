@@ -126,9 +126,11 @@ input:focus,select:focus{border-color:var(--pri)}
   </section>
 </main>
 
+<script src="soal_3-4.js"></script>
+<script src="soal_5-6.js"></script>
 <script>
 // ====== PENGATURAN ======
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxF26h4gOqLcedpJ_EtsvqePiKTEkOPwv4QvilEgbjRmxU2wCv51DsDVh5ncs-vUMKQeQ/exec';
+const SCRIPT_URL='PASTE_URL_APPS_SCRIPT_DI_SINI';
 const TOTAL_SECONDS=3600;
 
 // ====== SOAL: t=[ID,EN], a=kunci (array, 1 per kolom jawaban), img=file gambar ======
@@ -156,12 +158,14 @@ let Q=[
 ];
 
 const bandOf=c=>c<=2?"1-2":c<=4?"3-4":c<=6?"5-6":c<=9?"7-9":"10-12";
-const SETS={"1-2":{q:Q,cut:[16,10],time:3600}};
+const SETS={"1-2":{q:Q,cut:[16,10],time:3600,parts:[["Pemahaman Bilangan",1,5],["Operasi Aritmetika",6,10],["Penalaran Logis dan Pola",11,15],["Geometri dan Pengukuran",16,20]]}};
+Object.keys(window.SOAL||{}).forEach(k=>{SETS[k]=Object.assign({q:window.SOAL[k].q},window.SOAL[k])});
+const catName=(l,c)=>(SET.cats?SET.cats[l]:I[l].cats)[c];
 let SET=SETS["1-2"];
 // ====== TEKS ANTARMUKA ======
 const I={
- id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Petugas Lapangan",lAgent:"Nama Agent/Sales",lBranch:"Pilih Cabang",lAgentEmail:"Email Agent",lAgentWA:"Nomor WA Agent",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh petugas sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data petugas dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Misi Matematika Super",sub2:"Tes Diagnostik Matematika",how1:"Ada 20 soal dan waktunya 60 menit.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
- en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by field staff",lAgent:"Agent/Sales Name",lBranch:"Select Branch",lAgentEmail:"Agent Email",lAgentWA:"Agent WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by staff before the test starts",h1b:"Student Details",errA:"Please complete the staff details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Super Math Mission",sub2:"Math Diagnostic Test",how1:"There are 20 questions and 60 minutes.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
+ id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Petugas Lapangan",lAgent:"Nama Agent/Sales",lBranch:"Pilih Cabang",lAgentEmail:"Email Agent",lAgentWA:"Nomor WA Agent",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh petugas sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data petugas dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Misi Matematika Super",sub2:"Tes Diagnostik Matematika",how1:"Kerjakan semua soal sebelum waktu habis.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
+ en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by field staff",lAgent:"Agent/Sales Name",lBranch:"Select Branch",lAgentEmail:"Agent Email",lAgentWA:"Agent WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by staff before the test starts",h1b:"Student Details",errA:"Please complete the staff details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Super Math Mission",sub2:"Math Diagnostic Test",how1:"Answer all questions before the time runs out.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
 };
 let L='id',D={},cur=0,act=0,ans=[],left=3600,tick=null,finished=false;
 const $=id=>document.getElementById(id);
@@ -172,7 +176,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{const v=I[L][e.dataset.i];if(v)e.textContent=v});
   $('langBtn').textContent=L==='id'?'EN':'ID';
   if($('sQ').classList.contains('on'))renderQ();
-  if($('sRes').classList.contains('on'))$('catT').textContent=tr('cats')[D.cat];
+  if($('sRes').classList.contains('on'))$('catT').textContent=catName(L,D.cat);
 }
 function toggleLang(){L=L==='id'?'en':'id';applyLang()}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
@@ -231,7 +235,7 @@ function renderQ(){
 function press(k){
   let v=ans[cur][act];
   if(k==='⌫')v=v.slice(0,-1);
-  else if(v.length<3)v=(v==='0')?String(k):v+k;
+  else if(v.length<(SET.maxLen||3))v=(v==='0')?String(k):v+k;
   ans[cur][act]=v;renderQ();
 }
 document.addEventListener('keydown',e=>{
@@ -257,9 +261,11 @@ function finish(){
   $('timer').style.visibility='hidden';
   $('rScore').textContent=score;$('rTime').textContent=used;
   show('sRes');applyLang();
-  const payload={nama_siswa:D.name,kelas:D.cls,email:D.email,nama_agent:D.agent,cabang:D.branch,skor_total:score,total:Q.length,set:D.band,email_agent:D.agentEmail,wa_agent:D.agentWA,hp_ortu:D.hp,kategori:I.id.cats[cat],waktu:used};
+  const payload={nama_siswa:D.name,kelas:D.cls,email:D.email,nama_agent:D.agent,cabang:D.branch,skor_total:score,total:Q.length,set:D.band,email_agent:D.agentEmail,wa_agent:D.agentWA,hp_ortu:D.hp,kategori:catName('id',cat),waktu:used};
   Q.forEach((q,i)=>{payload['j'+(i+1)]=ans[i].join('|')});
   payload.soal_salah=ok.map((v,i)=>v?null:i+1).filter(Boolean).join(',');
+  payload.tier=cat+1;
+  (SET.parts||[]).forEach((pt,i)=>{const r=ok.slice(pt[1]-1,pt[2]);payload['b'+(i+1)+'_nama']=pt[0];payload['b'+(i+1)+'_benar']=r.reduce((a,b)=>a+b,0);payload['b'+(i+1)+'_total']=r.length});
   send(payload);
 }
 function send(p){
