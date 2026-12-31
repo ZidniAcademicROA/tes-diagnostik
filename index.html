@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Olympiad Diagnostic Test - Tes Diagnostik Kelas 1-2</title>
+<title>Diagnostic Test Olimpiade</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script src="cabang.js"></script>
 <style>
@@ -60,7 +60,7 @@ input:focus,select:focus{border-color:var(--pri)}
 </head>
 <body>
 <header>
-  <div class="brand"><img src="gambar/logo.png" alt="Ruangguru Olympiad Academy"><b>Misi Matematika Super 🚀</b></div>
+  <div class="brand"><img src="gambar/logo.png" alt="Ruangguru Olympiad Academy"><b>Diagnostic Test Olimpiade</b></div>
   <div class="hbtns"><span id="timer">60:00</span><button id="langBtn" onclick="toggleLang()">EN</button></div>
 </header>
 <main>
@@ -68,9 +68,9 @@ input:focus,select:focus{border-color:var(--pri)}
   <section id="sAgent" class="screen on">
     <img class="biglogo" src="gambar/logo.png" alt="Ruangguru Olympiad Academy">
     <h1 data-i="h1">Halo, Champion!</h1>
-    <p class="sub" data-i="subA">Diisi oleh student Advisor sebelum tes dimulai</p>
+    <p class="sub" data-i="subA">Diisi oleh Student Advisor sebelum tes dimulai</p>
     <div class="agent">
-      <div class="t" data-i="lAgentT">Diisi oleh Petugas Lapangan</div>
+      <div class="t" data-i="lAgentT">Diisi oleh Student Advisor</div>
       <div class="field"><label data-i="lBranch">Pilih Cabang</label><input id="iBranch" list="bl" autocomplete="off"><datalist id="bl"></datalist></div>
       <div class="field"><label data-i="lAgent">Nama Student Advisor</label><input id="iAgent" autocomplete="off"></div>
       <div class="field"><label data-i="lAgentEmail">Email Student Advisor</label><input id="iAgentEmail" type="email" autocomplete="off"></div>
@@ -94,7 +94,7 @@ input:focus,select:focus{border-color:var(--pri)}
 
   <!-- MULAI -->
   <section id="sStart" class="screen">
-    <h1 data-i="h2">Misi Matematika Super</h1>
+    <h1 data-i="h2">Diagnostic Test Olimpiade</h1>
     <p class="sub" data-i="sub2">Tes Diagnostik Matematika</p>
     <div class="how">
       <div data-i="how1">Ada 20 soal dan waktunya 60 menit.</div>
@@ -164,8 +164,8 @@ const catName=(l,c)=>(SET.cats?SET.cats[l]:I[l].cats)[c];
 let SET=SETS["1-2"];
 // ====== TEKS ANTARMUKA ======
 const I={
- id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Petugas Lapangan",lAgent:"Nama Agent/Sales",lBranch:"Pilih Cabang",lAgentEmail:"Email Agent",lAgentWA:"Nomor WA Agent",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh petugas sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data petugas dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Misi Matematika Super",sub2:"Tes Diagnostik Matematika",how1:"Kerjakan semua soal sebelum waktu habis.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
- en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by field staff",lAgent:"Agent/Sales Name",lBranch:"Select Branch",lAgentEmail:"Agent Email",lAgentWA:"Agent WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by staff before the test starts",h1b:"Student Details",errA:"Please complete the staff details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Super Math Mission",sub2:"Math Diagnostic Test",how1:"Answer all questions before the time runs out.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
+ id:{h1:"Halo, Champion!",sub1:"Lengkapi data sebelum mulai",lName:"Nama Lengkap",lClass:"Kelas",pick:"Pilih kelas",lEmail:"Email Siswa/Ortu",lAgentT:"Diisi oleh Student Advisor",lAgent:"Nama Student Advisor",lBranch:"Pilih Cabang",lAgentEmail:"Email Student Advisor",lAgentWA:"Nomor WA Student Advisor",lParentEmail:"Email Orang Tua",lParentPhone:"Nomor HP Orang Tua",consent:"Saya/orang tua menyetujui data ini disimpan dan dipakai untuk membuat laporan hasil tes.",subA:"Diisi oleh Student Advisor sebelum tes dimulai",h1b:"Data Siswa",errA:"Harap lengkapi data Student Advisor dengan benar (cabang, nama, email, dan nomor WA).",errS:"Harap lengkapi data siswa dengan benar dan centang persetujuan.",setNA:"Soal untuk kelas ini belum tersedia.",next:"Lanjut",h2:"Diagnostic Test Olimpiade",sub2:"Tes Diagnostik Matematika",how1:"Kerjakan semua soal sebelum waktu habis.",how2:"Tulis jawabanmu berupa angka saja, tanpa satuan.",how3:"Boleh pakai kertas coretan. Menggambar juga boleh!",go:"MULAI SEKARANG 🚀",hint:"Jawab dengan angka saja",skip:"Lewati soal ini",done:"Misi Selesai! 🎉",doneSub:"Terima kasih sudah berjuang sampai akhir!",catL:"Hasil",sc:"TOTAL BENAR (DARI 20)",tm:"WAKTU",soal:"Soal",err:"Harap lengkapi semua data dengan benar (nama, kelas, email, agent, dan cabang).",sending:"⏳ Menyimpan hasil...",sent:"✅ Hasil terkirim.",fail:"⚠️ Gagal menyimpan, cek koneksi dan beri tahu petugas.",nourl:"⚠️ URL Apps Script belum diisi.",cats:["Bagus (Sudah Siap)","Cukup (Perlu Penguatan)","Kurang (Perlu Perhatian Khusus)"]},
+ en:{h1:"Hello, Champion!",sub1:"Fill in your details before starting",lName:"Full Name",lClass:"Grade",pick:"Select grade",lEmail:"Student/Parent Email",lAgentT:"To be filled by the Student Advisor",lAgent:"Student Advisor Name",lBranch:"Select Branch",lAgentEmail:"Student Advisor Email",lAgentWA:"Student Advisor WhatsApp Number",lParentEmail:"Parent Email",lParentPhone:"Parent Phone Number",consent:"I/the parent agree that this data is stored and used to create the test report.",subA:"To be filled by the Student Advisor before the test starts",h1b:"Student Details",errA:"Please complete the Student Advisor details correctly (branch, name, email, and WhatsApp number).",errS:"Please complete the student details correctly and tick the consent box.",setNA:"Questions for this grade are not available yet.",next:"Next",h2:"Olympiad Diagnostic Test",sub2:"Math Diagnostic Test",how1:"Answer all questions before the time runs out.",how2:"Write your answer as a number only, without units.",how3:"You may use scratch paper. Drawing is welcome too!",go:"START NOW 🚀",hint:"Answer with numbers only",skip:"Skip this question",done:"Mission Complete! 🎉",doneSub:"Thank you for doing your best!",catL:"Result",sc:"TOTAL CORRECT (OUT OF 20)",tm:"TIME",soal:"Question",err:"Please complete all fields correctly (name, grade, email, agent, and branch).",sending:"⏳ Saving results...",sent:"✅ Results sent.",fail:"⚠️ Could not save, check connection and tell the staff.",nourl:"⚠️ Apps Script URL is not set.",cats:["Great (Ready)","Fair (Needs Reinforcement)","Needs Special Attention"]}
 };
 let L='id',D={},cur=0,act=0,ans=[],left=3600,tick=null,finished=false;
 const $=id=>document.getElementById(id);
